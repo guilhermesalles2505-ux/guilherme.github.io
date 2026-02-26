@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pra você 🤍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        /* FOTO DE FUNDO - CORRIGIDO */
+        .foto-fundo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('Nos'); /* Tenta sem extensão */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+        
+        /* TENTATIVA COM JPEG */
+        .foto-fundo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('Nos.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 0.5s;
+            z-index: -1;
+        }
+        
+        /* SE A PRIMEIRA NÃO CARREGAR, USA ESSA */
+        .foto-fundo.fallback1::after {
+            opacity: 1;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.8));
+            z-index: 1;
+        }
+        
+        .conteudo {
+            position: relative;
+            z-index: 10;
+            max-width: 500px;
+            width: 100%;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 40px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .heart-main {
+            text-align: center;
+            font-size: 60px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .mensagem {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+        }
+        
+        .mensagem p {
+            font-size: 18px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        
+        .mensagem p:last-child {
+            text-align: right;
+            font-size: 22px;
+            color: #ffb6c1;
+            margin-top: 30px;
+        }
+        
+        /* DIAGNÓSTICO - MOSTRA O CAMINHO DA FOTO */
+        .diagnostico {
+            background: rgba(0,0,0,0.7);
+            color: #ffd700;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 14px;
+            text-align: left;
+            border: 2px solid #ffd700;
+        }
+        
+        .video-player {
+            width: 100%;
+            height: 250px;
+            border: none;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+        
+        .btn-corrigir {
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 50px;
+            margin: 10px 0;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- FOTO DE FUNDO (VAI TENTAR CARREGAR) -->
+    <div class="foto-fundo" id="fotoFundo"></div>
+    <div class="overlay"></div>
+    
+    <div class="conteudo">
+        <div class="card">
+            
+            <div class="heart-main">🤍</div>
+            
+            <div class="mensagem">
+                <p>oi amor, sei que nao estamos bem, nao estamos juntos, mas eu to morrendo de saudade de vc, eu sei que só faço cagada, e vc ja nao aguenta mais isso, mas eu quero mt ficar com vc, fazer certo, e dar certo com vc, nao aguento mais ficar longe de vc, preciso ficar junto, e bem, do jeito que a gente fica, quero te ter por inteiro dnv, volta pra mim, e vamos fazer certo, mostra pra nós mesmos que a gente consegue, u só quero vc, só vc me importa, só ligo pra vc, e vc é tudo pra mim, a pessoa mais importante da minha vida, a pessoa que eu mais amo no mundo inteiro, no universo e que vou continuar amando pro resto da vida, mas vem cmg e vamos fazer isso da certo, juntos, eu nao quero te perder pra sempre, quero crescer com vc, conquistar as coisas com vc, e ser seu menino pro resto da vida, volta, fica cmg, vc aceita ser minha namorada dnv? eu te amo mais que tudo nenem</p>
+             
+                <p> ❤️</p>
+            </div>
+            
+            <!-- DIAGNÓSTICO DA FOTO -->
+            <div class="diagnostico" id="diagnostico">
+                
+            </div>
+            
+            <!-- PLAYER BUZZ LIGHTYEAR -->
+            <iframe class="video-player" 
+                    src="https://www.youtube.com/embed/iM0c5UXB1QU" 
+                    allowfullscreen>
+            </iframe>
+            
+                       
+            <p style="color: white; text-align: center; margin: 20px; font-style: italic;">
+                
+            </p>
+            
+        </div>
+    </div>
+    
+    <script>
+        function corrigirFoto() {
+            var fotoFundo = document.getElementById('fotoFundo');
+            var diagnostico = document.getElementById('diagnostico');
+            
+            // Lista de possíveis nomes para a foto
+            var nomesTentativa = [
+                'Nos',
+                'Nos.jpeg',
+                'Nos.jpg',
+                'nos.jpeg',
+                'nos.jpg',
+                'NOS.JPEG',
+                'NOS.JPG',
+                'foto.jpeg',
+                'foto.jpg',
+                'imagem.jpeg',
+                'imagem.jpg'
+            ];
+            
+            diagnostico.innerHTML = '<br>';
+            
+            function tentarNome(indice) {
+                if (indice >= nomesTentativa.length) {
+                    diagnostico.innerHTML += '<br>❌ NENHUMA FOTO ENCONTRADA!<br>';
+                    diagnostico.innerHTML += '📁 PASTA ATUAL: ' + window.location.pathname;
+                    return;
+                }
+                
+                var nome = nomesTentativa[indice];
+                var img = new Image();
+                
+                img.onload = function() {
+                    // Achou a foto!
+                    fotoFundo.style.backgroundImage = "url('" + nome + "')";
+                   
+                                    };
+                
+                img.onerror = function() {
+                    // Não achou, tenta próximo
+                    diagnostico.innerHTML += '  '  + '<br>';
+                    tentarNome(indice + 1);
+                };
+                
+                img.src = nome;
+            }
+            
+            tentarNome(0);
+        }
+        
+        // Tenta carregar automaticamente quando abrir
+        window.onload = function() {
+            setTimeout(corrigirFoto, 500);
+        };
+    </script>
+</body>
+</html>
